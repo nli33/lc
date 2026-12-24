@@ -1,0 +1,4 @@
+{
+  "C_Cpp.default.forcedInclude": ["${workspaceFolder}/.vscode/leetcode.h"],
+  "C_Cpp.default.cppStandard": "c++20"
+}
