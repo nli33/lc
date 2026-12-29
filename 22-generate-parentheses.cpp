@@ -1,20 +1,24 @@
 class Solution {
 public:
     vector<string> generateParenthesis(int n) {
-        unordered_set<string> strings = {""};
-        unordered_set<string> result;
-        while (!strings.empty()) {
-            string s = *strings.begin();
-            strings.erase(s);
-            if (s.size() >= 2*n) {
-                result.insert(s);
-                continue;
+        vector<string> result;
+        for (int i = 0; i < 1 << 2*n; i++) {
+            int k = 0;
+            int b = i;
+            string s = "";
+            for (int j = 0; j < 2*n; j++) {
+                if (b & 1) {
+                    s += "(";
+                    k++;
+                } else {
+                    s += ")";
+                    k--;
+                    if (k < 0) break;
+                }
+                b >>= 1;
             }
-            // "()"
-            for (int i = 0; i <= s.size(); i++) {
-                strings.insert(s.substr(0, i) + "()" + s.substr(i));
-            }
+            if (k == 0) result.push_back(s);
         }
-        return vector<string>(result.begin(), result.end());
+        return result;
     }
 };
